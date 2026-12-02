@@ -81,7 +81,7 @@ public class JugadorController : MonoBehaviour
             if (objetoInteractuable != null)
             {
                 // Si lo tiene, ejecutamos su lógica
-                objetoInteractuable.Interactuar();
+                objetoInteractuable.Interactuar(gameObject);
             }
         }
     }

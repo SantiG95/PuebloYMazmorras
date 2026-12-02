@@ -1,19 +1,28 @@
 using UnityEngine;
 
-// Agregamos ", IInteractuable" para firmar el contrato
 public class ArbolInteractivo : MonoBehaviour, IInteractuable
 {
     public int maderaRestante = 3;
+    public ItemData itemEntregado;
+    public int cantidadPorGolpe = 1;
 
-    // Estamos obligados a usar este método exacto
-    public void Interactuar()
+    public void Interactuar(GameObject interactor)
     {
-        if (maderaRestante > 1)
+        // Obtenemos el inventario directamente desde el objeto que interactuó (el jugador)
+        if (interactor.TryGetComponent(out InventarioManager inventarioJugador) && itemEntregado != null)
         {
-            maderaRestante--;
-            Debug.Log("¡Has golpeado el árbol! Queda " + maderaRestante + " de madera.");
+            inventarioJugador.AgregarItem(itemEntregado, cantidadPorGolpe);
+        }
+        else
+        {
+            Debug.LogWarning("El interactor no tiene InventarioManager o falta asignar 'Item Entregado'.");
+        }
 
-            // Aquí puedes instanciar el sprite de un tronco, reproducir sonido o partículas
+        maderaRestante--;
+
+        if (maderaRestante > 0)
+        {
+            Debug.Log($"¡Has golpeado el árbol! Queda {maderaRestante} de madera.");
         }
         else
         {
